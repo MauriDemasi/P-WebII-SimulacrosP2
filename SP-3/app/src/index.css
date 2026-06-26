@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-mint: #98fb98;
+  --color-cyber-pink: #ff7eb9;
+  --color-cyber-bg: #1a1a2e;
+  --color-cyber-purple: #bb9af7;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-cyber-mint antialiased overflow-hidden;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    height: 100vh;
+  }
+}
+
+@layer components {
+  /* Soft Glow CRT Effect */
+  .cyber-glow {
+    text-shadow: 0 0 5px var(--color-cyber-mint);
+  }
+
+  .cyber-glow-pink {
+    text-shadow: 0 0 5px var(--color-cyber-pink);
+  }
+
+  /* Scanlines but soft purple */
+  .crt-pet-effect::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(187, 154, 247, 0.05) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    z-index: 100;
+    background-size: 100% 2px, 2px 100%;
+    pointer-events: none;
+  }
+
+  .terminal-box {
+    @apply border-2 border-cyber-mint/30 bg-black/40 backdrop-blur-sm p-4;
+    box-shadow: 4px 4px 0px rgba(152, 251, 152, 0.1);
+  }
+
+  .field-label-pet {
+    @apply text-cyber-purple font-bold;
+  }
+
+  .field-highlight {
+    @apply text-cyber-pink font-bold border-b border-cyber-pink/20;
+  }
+
+  .blink-paw {
+    animation: blinker-paw 1.5s step-start infinite;
+  }
+
+  @keyframes blinker-paw {
+    50% { opacity: 0.3; transform: scale(1.1); }
+  }
+}
